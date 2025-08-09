@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Interactive Shape Controller</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .rectangle {
+            border: 2px solid white;
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            transition: all 0.5s ease-in-out;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .rectangle:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.8);
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            background: #ffffff20;
+            border: 1px solid white;
+            padding: 8px 12px;
+            margin: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            background: white;
+            color: black;
+        }
+
+        .controls {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        input[type="color"],
+        input[type="range"] {
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Advanced Shape & Style Controller</h2>
+
+    <div class="rectangle"></div>
+
+    <div class="buttons">
+        <button onclick="setShape('circle')">Circle</button>
+        <button onclick="setShape('square')">Square</button>
+        <button onclick="setShape('ellipse')">Ellipse</button>
+        <button onclick="hide()">Hide</button>
+        <button onclick="show()">Show</button>
+    </div>
+
+    <div class="controls">
+        <label>Pick a Color:</label>
+        <input type="color" id="colorPicker" value="#ff0000" onchange="changeColor()">
+        <br>
+        <label>Resize:</label>
+        <input type="range" min="100" max="400" value="200" id="sizeSlider" oninput="resizeShape()">
+    </div>
+
+    <script>
+        let div = document.querySelector('.rectangle');
+        let sizeSlider = document.getElementById('sizeSlider');
+        let colorPicker = document.getElementById('colorPicker');
+
+        function setShape(shape) {
+            if (shape === 'circle') {
+                div.style.borderRadius = "50%";
+            } else if (shape === 'square') {
+                div.style.borderRadius = "0";
+            } else if (shape === 'ellipse') {
+                div.style.borderRadius = "50% / 30%";
+            }
+        }
+
+        function hide() {
+            div.style.opacity = "0";
+            div.style.transform = "scale(0)";
+        }
+
+        function show() {
+            div.style.opacity = "1";
+            div.style.transform = "scale(1)";
+        }
+
+        function changeColor() {
+            div.style.background = colorPicker.value;
+        }
+
+        function resizeShape() {
+            let size = sizeSlider.value + "px";
+            div.style.width = size;
+            div.style.height = size;
+        }
+
+        // Hover effects
+        div.onmouseenter = function () {
+            div.style.boxShadow = "0px 0px 25px " + colorPicker.value;
+        }
+
+        div.onmouseleave = function () {
+            div.style.boxShadow = "0px 0px 15px rgba(0,0,0,0.3)";
+        }
+    </script>
+</body>
+
+</html>
